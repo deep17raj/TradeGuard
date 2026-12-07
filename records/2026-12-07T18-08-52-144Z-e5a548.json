@@ -1,0 +1,418 @@
+{
+  "id": "2026-12-07T18-08-52-144Z-e5a548",
+  "app": "TradeGuard",
+  "mission": "07 Consumer Platform: marketplace agents that verify each other",
+  "createdAt": "2026-12-07T18:08:52.144Z",
+  "durationMs": 20716,
+  "network": "Base Sepolia (testnet)",
+  "chain": "eip155:84532",
+  "node": "https://devnode.telegraphprotocol.com",
+  "payer": "0x0EAa767D70D81DdD4Ab3acD901Dda2d504C3AA38",
+  "thresholds": {
+    "tooCheapRatio": 0.35,
+    "overpricedRatio": 0.9,
+    "counterRatio": 0.7,
+    "riskBlock": 0.7,
+    "riskCaution": 0.4
+  },
+  "input": {
+    "item": "Nintendo Switch OLED Model, white",
+    "identifier": "XTW70012345678",
+    "askingPrice": 240,
+    "store": "Walmart",
+    "fallbackStore": "Best Buy",
+    "sellerProfile": "Account 'maria.r' on the marketplace for 6 years, 52 completed sales, 4.9 rating, verified phone and ID, offers local pickup and in-person inspection, accepts payment through platform checkout",
+    "buyerProfile": "Account 'jordan.k', 4 years old, 37 completed purchases, 4.9 rating, pays with card through platform checkout, local pickup",
+    "sellerFloor": 200,
+    "paymentLink": ""
+  },
+  "legs": [
+    {
+      "name": "authenticity",
+      "agent": "buyer",
+      "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+      "field": "verdict",
+      "ok": true,
+      "value": "Likely counterfeit",
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "product": "Nintendo Switch OLED Model, white, serial/ID XTW70012345678, listed used on a peer-to-peer marketplace for $240"
+          },
+          "ok": true,
+          "value": "Likely counterfeit",
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6204",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 1712,
+            "signalHash": "0x13631777c77b5a9eccaf8ae8ee3cf8a312c0869e5bde9b0f9479e8b69cde3912",
+            "result": {
+              "product": "Nintendo Switch OLED",
+              "verdict": "Likely counterfeit",
+              "authentic": false,
+              "evidence": [
+                "the price is significantly below typical used‑market values for a Nintendo Switch OLED"
+              ]
+            },
+            "fieldStatus": {
+              "product": "ok",
+              "verdict": "ok",
+              "authentic": "ok",
+              "evidence": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x5f05207ea1f27dfc567446e77cce32581988c16832ed799870cb4d2bb1f627a7",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6204",
+              "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xe4195f06223f7868f70c7ca87ba2bb5822759afb0884103334b210dba811b8fd",
+              "timestamp": 1796666942
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "shelfPrice",
+      "agent": "buyer",
+      "intent": "LIVE_SHELF_PRICE_GENERAL",
+      "field": "price",
+      "ok": false,
+      "value": null,
+      "error": "miner returned no price (missing)",
+      "attempts": [
+        {
+          "params": {
+            "product": "Nintendo Switch OLED Model, white",
+            "store": "Walmart"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 869,
+            "signalHash": "0xd9199b2b9eeae1ed03d33a511f1d5e3bbd2b13fe5684d4856102b98f67871908",
+            "result": {
+              "price": null,
+              "currency": "USD",
+              "product": "Nintendo Switch OLED Model, white",
+              "store": "Walmart",
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "ok",
+              "product": "ok",
+              "store": "ok",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0x8f8fc8c6da71290fd68ae41a820a2088ed78f6d97d295a1c5b48e6cb34f8a0c1",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x0a6f68777dc5934cf44956466b7b4e7cce768d0009a2f33199c74caf0623a859",
+              "timestamp": 1796666942
+            },
+            "settled": true
+          }
+        },
+        {
+          "params": {
+            "product": "Nintendo Switch OLED Model, white",
+            "store": "Best Buy"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 665,
+            "signalHash": "0xbae17f80851a43ad8b85f326b9266b6f10999826f4e7d24f702d692c48b1304b",
+            "result": {
+              "price": null,
+              "currency": "USD",
+              "product": "Nintendo Switch OLED Model, white",
+              "store": "Best Buy",
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "ok",
+              "product": "ok",
+              "store": "ok",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0x3570ead12818075fa417876b53c3cd5687cfcde0c195f31a312184f69e4fc9b8",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xdf09b100c04c60cd292c43d64178ec2c2412928b5b5e9b264517387801ed2759",
+              "timestamp": 1796666951
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "sellerRisk",
+      "agent": "buyer",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.15,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace seller: Account 'maria.r' on the marketplace for 6 years, 52 completed sales, 4.9 rating, verified phone and ID, offers local pickup and in-person inspection, accepts payment through platform checkout"
+          },
+          "ok": true,
+          "value": 0.15,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 771,
+            "signalHash": "0x6dd98f828c75c06e9fa77a3c84e2795d0a060a7d2319bcfd28ef568090b56dbc",
+            "result": {
+              "risk_level": "LOW",
+              "risk_score": 0.15,
+              "signals": null,
+              "summary": "Low risk (risk score 0.15 of 1). The seller has a six‑year history with 52 completed sales and a 4.9 rating, indicating consistent positive performance. Both phone and government ID are verified, and the platform’s checkout is used for payment, reducing payment‑method fraud. Offering local pickup and in‑person inspection further limits remote scams. No unusual velocity or mismatched location data is present."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "missing",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x5a8ef157326b09b416918f45be3fe4835a679acc29ad9e26bd71054c9b6ed97e",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x700665fffc0513a23c5318c6e0efe91c752294b05046bf4e4b1f27cfd35eb3e0",
+              "timestamp": 1796666944
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "buyerRisk",
+      "agent": "seller",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.15,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace buyer: Account 'jordan.k', 4 years old, 37 completed purchases, 4.9 rating, pays with card through platform checkout, local pickup"
+          },
+          "ok": true,
+          "value": 0.15,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 828,
+            "signalHash": "0xce8cd7405c5b1bd758a2ed9b11b74b69e3e60ea19f23fcbd4d5c1c5de7c05c82",
+            "result": {
+              "risk_level": "LOW",
+              "risk_score": 0.15,
+              "signals": null,
+              "summary": "Low risk (risk score 0.15 of 1). The buyer has a long‑standing account with a substantial purchase history and a high rating, indicating consistent legitimate behavior. Payment is processed via the platform’s card checkout, adding a layer of protection. Local pickup reduces exposure to shipping fraud. No unusual velocity or mismatched location signals are present."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "missing",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x926ba00eb6b1c74c12d847753eed235b58d766d6062e9c30ef286b791d544697",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x7952d3ab37c8acd4f52ff7722a22128ba439341d3059e04e5df32307af8be635",
+              "timestamp": 1796666943
+            },
+            "settled": true
+          }
+        }
+      ]
+    }
+  ],
+  "signalVerified": {
+    "0x13631777c77b5a9eccaf8ae8ee3cf8a312c0869e5bde9b0f9479e8b69cde3912": true,
+    "0xd9199b2b9eeae1ed03d33a511f1d5e3bbd2b13fe5684d4856102b98f67871908": true,
+    "0xbae17f80851a43ad8b85f326b9266b6f10999826f4e7d24f702d692c48b1304b": true,
+    "0x6dd98f828c75c06e9fa77a3c84e2795d0a060a7d2319bcfd28ef568090b56dbc": true,
+    "0xce8cd7405c5b1bd758a2ed9b11b74b69e3e60ea19f23fcbd4d5c1c5de7c05c82": true
+  },
+  "signals": {
+    "authenticity": {
+      "status": "fail",
+      "note": "authenticity verdict: Likely counterfeit"
+    },
+    "price": {
+      "status": "unknown",
+      "retail": null,
+      "ratio": null,
+      "note": "miner returned no price (missing)"
+    },
+    "sellerRisk": {
+      "status": "pass",
+      "score": 0.15,
+      "note": "seller fraud risk 0.15"
+    },
+    "buyerRisk": {
+      "status": "pass",
+      "score": 0.15,
+      "note": "buyer fraud risk 0.15"
+    },
+    "url": {
+      "status": "skipped",
+      "note": "no payment link supplied"
+    }
+  },
+  "buyer": {
+    "decision": "WALK_AWAY",
+    "reasons": [
+      "authenticity verdict: Likely counterfeit",
+      "miner returned no price (missing)",
+      "seller fraud risk 0.15",
+      "no payment link supplied"
+    ],
+    "why": "item judged counterfeit"
+  },
+  "seller": {
+    "decision": "PROCEED",
+    "reasons": [
+      "buyer fraud risk 0.15"
+    ],
+    "why": "buyer verified"
+  },
+  "trade": {
+    "outcome": "BLOCKED",
+    "price": null,
+    "summary": "Blocked by the buyer agent: item judged counterfeit."
+  },
+  "ledger": {
+    "buyer": {
+      "asks": 4,
+      "paidAsks": 4,
+      "spentUsdc": 0.04,
+      "receipts": [
+        {
+          "leg": "authenticity",
+          "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+          "receiptHash": "0x5f05207ea1f27dfc567446e77cce32581988c16832ed799870cb4d2bb1f627a7",
+          "txHash": "0xe4195f06223f7868f70c7ca87ba2bb5822759afb0884103334b210dba811b8fd",
+          "amountUusdc": "10000",
+          "minerId": "6204"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0x8f8fc8c6da71290fd68ae41a820a2088ed78f6d97d295a1c5b48e6cb34f8a0c1",
+          "txHash": "0x0a6f68777dc5934cf44956466b7b4e7cce768d0009a2f33199c74caf0623a859",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0x3570ead12818075fa417876b53c3cd5687cfcde0c195f31a312184f69e4fc9b8",
+          "txHash": "0xdf09b100c04c60cd292c43d64178ec2c2412928b5b5e9b264517387801ed2759",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "sellerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0x5a8ef157326b09b416918f45be3fe4835a679acc29ad9e26bd71054c9b6ed97e",
+          "txHash": "0x700665fffc0513a23c5318c6e0efe91c752294b05046bf4e4b1f27cfd35eb3e0",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        }
+      ]
+    },
+    "seller": {
+      "asks": 1,
+      "paidAsks": 1,
+      "spentUsdc": 0.01,
+      "receipts": [
+        {
+          "leg": "buyerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0x926ba00eb6b1c74c12d847753eed235b58d766d6062e9c30ef286b791d544697",
+          "txHash": "0x7952d3ab37c8acd4f52ff7722a22128ba439341d3059e04e5df32307af8be635",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        }
+      ]
+    },
+    "totalUsdc": 0.05,
+    "settlementTxs": [
+      "0xe4195f06223f7868f70c7ca87ba2bb5822759afb0884103334b210dba811b8fd",
+      "0x0a6f68777dc5934cf44956466b7b4e7cce768d0009a2f33199c74caf0623a859",
+      "0xdf09b100c04c60cd292c43d64178ec2c2412928b5b5e9b264517387801ed2759",
+      "0x700665fffc0513a23c5318c6e0efe91c752294b05046bf4e4b1f27cfd35eb3e0",
+      "0x7952d3ab37c8acd4f52ff7722a22128ba439341d3059e04e5df32307af8be635"
+    ],
+    "note": "One on-chain settlement transaction can cover several asks (batched). Count receipts, not transactions."
+  }
+}

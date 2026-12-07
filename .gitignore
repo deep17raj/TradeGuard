@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.log
+
+# Demo video (Remotion): keep the source, not the generated media
+demo-video/node_modules/
+demo-video/out/
+demo-video/public/footage/
+demo-video/public/audio/

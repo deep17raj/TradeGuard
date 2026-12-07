@@ -1,0 +1,23 @@
+{
+  "name": "tradeguard",
+  "version": "0.1.0",
+  "description": "Two marketplace agents (buyer and seller) that each buy verification through Telegraph (x402) before a used-goods trade clears.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "node scripts/setup-wallet.js",
+    "balance": "node scripts/balance.js",
+    "quote": "node src/cli.js quote",
+    "trade": "node src/cli.js trade",
+    "replay": "node src/cli.js replay",
+    "serve": "node src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@x402/evm": "^2.32.0",
+    "@x402/fetch": "^2.32.0",
+    "viem": "^2.58.8"
+  }
+}

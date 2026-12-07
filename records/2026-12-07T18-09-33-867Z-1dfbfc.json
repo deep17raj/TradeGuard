@@ -1,0 +1,418 @@
+{
+  "id": "2026-12-07T18-09-33-867Z-1dfbfc",
+  "app": "TradeGuard",
+  "mission": "07 Consumer Platform: marketplace agents that verify each other",
+  "createdAt": "2026-12-07T18:09:33.867Z",
+  "durationMs": 17487,
+  "network": "Base Sepolia (testnet)",
+  "chain": "eip155:84532",
+  "node": "https://devnode.telegraphprotocol.com",
+  "payer": "0x0EAa767D70D81DdD4Ab3acD901Dda2d504C3AA38",
+  "thresholds": {
+    "tooCheapRatio": 0.35,
+    "overpricedRatio": 0.9,
+    "counterRatio": 0.7,
+    "riskBlock": 0.7,
+    "riskCaution": 0.4
+  },
+  "input": {
+    "item": "Sony WH-1000XM5 wireless noise cancelling headphones, black",
+    "identifier": "S01-5512345-A",
+    "askingPrice": 390,
+    "store": "Amazon",
+    "fallbackStore": "Best Buy",
+    "sellerProfile": "Account 'audio.lee', 5 years on the marketplace, 88 completed sales, 4.9 rating, verified ID, includes original receipt and box, local pickup",
+    "buyerProfile": "Account 'priya.n', 3 years old, 21 completed purchases, 5.0 rating, pays with card through platform checkout",
+    "sellerFloor": 220,
+    "paymentLink": ""
+  },
+  "legs": [
+    {
+      "name": "authenticity",
+      "agent": "buyer",
+      "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+      "field": "verdict",
+      "ok": true,
+      "value": "Authentic",
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "product": "Sony WH-1000XM5 wireless noise cancelling headphones, black, serial/ID S01-5512345-A, listed used on a peer-to-peer marketplace for $390"
+          },
+          "ok": true,
+          "value": "Authentic",
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6204",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 793,
+            "signalHash": "0xa50089bea122ff4562b1b57b25cde295b621704a82ebdae1f1a72b675520705e",
+            "result": {
+              "product": null,
+              "verdict": "Authentic",
+              "authentic": true,
+              "evidence": [
+                "The price is consistent with a lightly used WH‑1000XM5 (near‑retail), and the provided serial format matches Sony's numbering, suggesting it's a legitimate unit rather than a counterfeit."
+              ]
+            },
+            "fieldStatus": {
+              "product": "rejected",
+              "verdict": "ok",
+              "authentic": "ok",
+              "evidence": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x1d98d79484d2f1f5235cdd2d00c2cabc93e9283410d633dc6f7bf82b0913034b",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6204",
+              "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x1a866842cc9367ef214a7cf9001a7a72396c95c13d3fcba290971b37dc5288c0",
+              "timestamp": 1796666982
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "shelfPrice",
+      "agent": "buyer",
+      "intent": "LIVE_SHELF_PRICE_GENERAL",
+      "field": "price",
+      "ok": false,
+      "value": null,
+      "error": "miner returned no price (missing)",
+      "attempts": [
+        {
+          "params": {
+            "product": "Sony WH-1000XM5 wireless noise cancelling headphones, black",
+            "store": "Amazon"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 736,
+            "signalHash": "0x1f8805d6df0b5ff500fe249abfdea77ea068da075f3ccea8a0399ad8788dab80",
+            "result": {
+              "price": null,
+              "currency": "USD",
+              "product": null,
+              "store": "Amazon",
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "ok",
+              "product": "rejected",
+              "store": "ok",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0x925ee7dbcd1fe2153b1874200b6d4eb91175c0a447cc21c89e635a0607741f79",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x4f0e7928f88162d686808ead07ca366d459ff6cbf15523cac197ab7daaa20779",
+              "timestamp": 1796666981
+            },
+            "settled": true
+          }
+        },
+        {
+          "params": {
+            "product": "Sony WH-1000XM5 wireless noise cancelling headphones, black",
+            "store": "Best Buy"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 663,
+            "signalHash": "0x73b5d1eada7dd758627e6ff85bad8fa7c50115430d853d508e933e30c09ffe15",
+            "result": {
+              "price": null,
+              "currency": "$",
+              "product": null,
+              "store": null,
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "ok",
+              "product": "rejected",
+              "store": "rejected",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0xd7c2f9761d36962ebb5c0539e8056c2502733c5a78d811670dd56625400607b4",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xf95aa58c3bf324f71dff9555d5da5ff2346e70a41a0ea70f34c1b74b9e7a8dc0",
+              "timestamp": 1796666989
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "sellerRisk",
+      "agent": "buyer",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.12,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace seller: Account 'audio.lee', 5 years on the marketplace, 88 completed sales, 4.9 rating, verified ID, includes original receipt and box, local pickup"
+          },
+          "ok": true,
+          "value": 0.12,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 733,
+            "signalHash": "0xce1b0eaa08ecce6231ba2ea13f2ed8ec9e577099747a49655f8025f1df045de0",
+            "result": {
+              "risk_level": "LOW",
+              "risk_score": 0.12,
+              "signals": null,
+              "summary": "Low risk (risk score 0.12 of 1). The seller has been active for five years, completed 88 sales with a 4.9 rating, and has a verified ID plus documentation of the product, indicating a well‑established and trustworthy profile. No signs of rapid transaction velocity, large amounts, or location mismatches are present. Known scam patterns such as fake receipts or new‑account behavior are absent."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "missing",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0xb4110583a34162de8c9a49e1e1242f00e284601a453b689ed25cb38450d35e51",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xb439e0d111f64d41b89b23e3c55a246c68cd00f7077f0f0f26402c4077768fba",
+              "timestamp": 1796666983
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "buyerRisk",
+      "agent": "seller",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.15,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace buyer: Account 'priya.n', 3 years old, 21 completed purchases, 5.0 rating, pays with card through platform checkout"
+          },
+          "ok": true,
+          "value": 0.15,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 730,
+            "signalHash": "0x28d2cc5eee1e885db6f3683430b70f0603a25f6a31d2f61309388eae7e939a13",
+            "result": {
+              "risk_level": "LOW",
+              "risk_score": 0.15,
+              "signals": null,
+              "summary": "Low risk (risk score 0.15 of 1). The buyer has a three‑year history, a solid number of completed purchases, and a perfect rating, indicating consistent legitimate activity; payments are processed through the platform’s checkout, reducing exposure to card‑detail fraud; there are no signs of rapid velocity, location mismatches, or new‑account anomalies; no known scam patterns are evident."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "missing",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x600fcbf7cf2396be1b18f876f90f1ff0e062dbae68e43a110e14fbba8e4923ec",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x7525bf411affec1368400a46e1dd2e1355a827b214f3ce4f3b8600437ba0c0a2",
+              "timestamp": 1796666983
+            },
+            "settled": true
+          }
+        }
+      ]
+    }
+  ],
+  "signalVerified": {
+    "0xa50089bea122ff4562b1b57b25cde295b621704a82ebdae1f1a72b675520705e": true,
+    "0x1f8805d6df0b5ff500fe249abfdea77ea068da075f3ccea8a0399ad8788dab80": true,
+    "0x73b5d1eada7dd758627e6ff85bad8fa7c50115430d853d508e933e30c09ffe15": true,
+    "0xce1b0eaa08ecce6231ba2ea13f2ed8ec9e577099747a49655f8025f1df045de0": true,
+    "0x28d2cc5eee1e885db6f3683430b70f0603a25f6a31d2f61309388eae7e939a13": true
+  },
+  "signals": {
+    "authenticity": {
+      "status": "pass",
+      "note": "authenticity verdict: Authentic"
+    },
+    "price": {
+      "status": "unknown",
+      "retail": null,
+      "ratio": null,
+      "note": "miner returned no price (missing)"
+    },
+    "sellerRisk": {
+      "status": "pass",
+      "score": 0.12,
+      "note": "seller fraud risk 0.12"
+    },
+    "buyerRisk": {
+      "status": "pass",
+      "score": 0.15,
+      "note": "buyer fraud risk 0.15"
+    },
+    "url": {
+      "status": "skipped",
+      "note": "no payment link supplied"
+    }
+  },
+  "buyer": {
+    "decision": "HOLD",
+    "reasons": [
+      "authenticity verdict: Authentic",
+      "miner returned no price (missing)",
+      "seller fraud risk 0.12",
+      "no payment link supplied"
+    ],
+    "why": "retail price could not be verified"
+  },
+  "seller": {
+    "decision": "PROCEED",
+    "reasons": [
+      "buyer fraud risk 0.15"
+    ],
+    "why": "buyer verified"
+  },
+  "trade": {
+    "outcome": "HOLD_FOR_REVIEW",
+    "price": null,
+    "summary": "Not cleared automatically (buyer: retail price could not be verified)."
+  },
+  "ledger": {
+    "buyer": {
+      "asks": 4,
+      "paidAsks": 4,
+      "spentUsdc": 0.04,
+      "receipts": [
+        {
+          "leg": "authenticity",
+          "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+          "receiptHash": "0x1d98d79484d2f1f5235cdd2d00c2cabc93e9283410d633dc6f7bf82b0913034b",
+          "txHash": "0x1a866842cc9367ef214a7cf9001a7a72396c95c13d3fcba290971b37dc5288c0",
+          "amountUusdc": "10000",
+          "minerId": "6204"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0x925ee7dbcd1fe2153b1874200b6d4eb91175c0a447cc21c89e635a0607741f79",
+          "txHash": "0x4f0e7928f88162d686808ead07ca366d459ff6cbf15523cac197ab7daaa20779",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0xd7c2f9761d36962ebb5c0539e8056c2502733c5a78d811670dd56625400607b4",
+          "txHash": "0xf95aa58c3bf324f71dff9555d5da5ff2346e70a41a0ea70f34c1b74b9e7a8dc0",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "sellerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0xb4110583a34162de8c9a49e1e1242f00e284601a453b689ed25cb38450d35e51",
+          "txHash": "0xb439e0d111f64d41b89b23e3c55a246c68cd00f7077f0f0f26402c4077768fba",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        }
+      ]
+    },
+    "seller": {
+      "asks": 1,
+      "paidAsks": 1,
+      "spentUsdc": 0.01,
+      "receipts": [
+        {
+          "leg": "buyerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0x600fcbf7cf2396be1b18f876f90f1ff0e062dbae68e43a110e14fbba8e4923ec",
+          "txHash": "0x7525bf411affec1368400a46e1dd2e1355a827b214f3ce4f3b8600437ba0c0a2",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        }
+      ]
+    },
+    "totalUsdc": 0.05,
+    "settlementTxs": [
+      "0x1a866842cc9367ef214a7cf9001a7a72396c95c13d3fcba290971b37dc5288c0",
+      "0x4f0e7928f88162d686808ead07ca366d459ff6cbf15523cac197ab7daaa20779",
+      "0xf95aa58c3bf324f71dff9555d5da5ff2346e70a41a0ea70f34c1b74b9e7a8dc0",
+      "0xb439e0d111f64d41b89b23e3c55a246c68cd00f7077f0f0f26402c4077768fba",
+      "0x7525bf411affec1368400a46e1dd2e1355a827b214f3ce4f3b8600437ba0c0a2"
+    ],
+    "note": "One on-chain settlement transaction can cover several asks (batched). Count receipts, not transactions."
+  }
+}
