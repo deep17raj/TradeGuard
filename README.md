@@ -2,6 +2,8 @@
 
 **Marketplace agents that verify each other before money moves.** Telegraph Hackathon Season II, Apps & Agents track, **Mission 07: Consumer Platform** (buyer: social network with a peer-to-peer marketplace; example build "Marketplace agents that verify each other").
 
+![TradeGuard web UI: a replayed trade that cleared at the counter-offer](docs/ui.png)
+
 A used-goods listing goes to two autonomous agents:
 
 - The **buyer agent** pays Telegraph to check the *item* (`PRODUCT_AUTHENTICITY_GENERAL`), the *retail price* (`LIVE_SHELF_PRICE_GENERAL`) and the *seller* (`FRAUD_RISK_GENERAL`). If there's a payment link, it also scans that link, as advice only (`URL_SCAN_VERDICT`).
@@ -55,6 +57,7 @@ npm run balance                     # check the USDC arrived
 npm run quote -- scam-listing       # FREE: shows the price of each check, pays nothing
 npm run trade -- clean-trade        # about $0.05: runs both agents live
 npm run serve                       # web UI at http://127.0.0.1:8788
+                                    # open a saved trade directly: http://127.0.0.1:8788/#r=<record id>
 npm run replay                      # FREE: recompute every saved decision from records/
 npm test                            # 25 offline tests, no network, no spend
 ```
