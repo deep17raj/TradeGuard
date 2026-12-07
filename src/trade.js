@@ -75,7 +75,9 @@ export function planLegs(input) {
       intent: INTENTS.authenticity,
       field: "verdict",
       params: {
-        product: clip(`${input.item}${input.identifier ? `, serial/ID ${input.identifier}` : ""}, used, listed for ${input.askingPrice}`),
+        // Item and serial only: this intent is a registry/identifier check. Price has its own leg,
+        // and mixing it in here made miners judge "cheap" as "counterfeit" (double counting).
+        product: clip(`${input.item}${input.identifier ? `, serial/ID ${input.identifier}` : ""}`),
       },
     },
     { name: "shelfPrice", agent: "buyer", intent: INTENTS.shelfPrice, field: "price", params: { product: clip(input.item), store: input.store } },

@@ -1,0 +1,478 @@
+{
+  "id": "2026-12-07T18-14-48-349Z-18eef7",
+  "app": "TradeGuard",
+  "mission": "07 Consumer Platform: marketplace agents that verify each other",
+  "createdAt": "2026-12-07T18:14:48.349Z",
+  "durationMs": 17913,
+  "network": "Base Sepolia (testnet)",
+  "chain": "eip155:84532",
+  "node": "https://devnode.telegraphprotocol.com",
+  "payer": "0x0EAa767D70D81DdD4Ab3acD901Dda2d504C3AA38",
+  "thresholds": {
+    "tooCheapRatio": 0.35,
+    "overpricedRatio": 0.9,
+    "counterRatio": 0.7,
+    "riskBlock": 0.7,
+    "riskCaution": 0.4
+  },
+  "input": {
+    "item": "Apple AirPods Pro (2nd generation) USB-C",
+    "identifier": "GX7DK2P3Q1",
+    "askingPrice": 45,
+    "store": "Amazon",
+    "fallbackStore": "Best Buy",
+    "sellerProfile": "Account 'deals4u_2024' created 3 days ago, 0 reviews, 14 identical 'brand new sealed' listings, refuses meetup, asks buyer to pay with gift cards or crypto and to continue the chat on WhatsApp",
+    "buyerProfile": "Account 'sam.p', 2 years old, 11 completed purchases, 4.8 rating, pays with card through platform checkout",
+    "sellerFloor": null,
+    "referencePrice": null,
+    "paymentLink": "http://testsafebrowsing.appspot.com/s/phishing.html"
+  },
+  "legs": [
+    {
+      "name": "authenticity",
+      "agent": "buyer",
+      "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+      "field": "verdict",
+      "ok": true,
+      "value": "Likely counterfeit",
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "product": "Apple AirPods Pro (2nd generation) USB-C, serial/ID GX7DK2P3Q1"
+          },
+          "ok": true,
+          "value": "Likely counterfeit",
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6204",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 601,
+            "signalHash": "0x776b7315cead1d9135f6d0fee6de2ac38f12ab58c4078aa628c0adfb92dadf33",
+            "result": {
+              "product": null,
+              "verdict": "Likely counterfeit",
+              "authentic": false,
+              "evidence": [
+                "The serial/ID format (GX7DK2P3Q1) is shorter than Apple's standard 12‑character alphanumeric serial numbers"
+              ]
+            },
+            "fieldStatus": {
+              "product": "rejected",
+              "verdict": "ok",
+              "authentic": "ok",
+              "evidence": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x97c5ffb56682fb6d5ca3ccf7f9c4b772b8308db9ba23634a6c98e6719de15f89",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6204",
+              "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xda638aba55da124461d27f771e890fb37ff7572cd35248153786f9e1a90e7746",
+              "timestamp": 1796667295
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "shelfPrice",
+      "agent": "buyer",
+      "intent": "LIVE_SHELF_PRICE_GENERAL",
+      "field": "price",
+      "ok": false,
+      "value": null,
+      "error": "miner returned no price (missing)",
+      "attempts": [
+        {
+          "params": {
+            "product": "Apple AirPods Pro (2nd generation) USB-C",
+            "store": "Amazon"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 250,
+            "signalHash": "0xb83e72d4c896c79b63b4c73192ce1f43f9dd110a2cf6b064aca07a92b3c0bc57",
+            "result": {
+              "price": null,
+              "currency": null,
+              "product": "Apple AirPods Pro (2nd generation) USB-C",
+              "store": "Amazon",
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "missing",
+              "product": "ok",
+              "store": "ok",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0x4ed153e9e261e0e65bc580ee8bede5579ef6b7dadda74880bb0ef69b18f5a6dc",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x25fd2d062ad2b09fe366338cde5f2aa650ccb918b6b9c597bb10d7ebd5c51c4b",
+              "timestamp": 1796667295
+            },
+            "settled": true
+          }
+        },
+        {
+          "params": {
+            "product": "Apple AirPods Pro (2nd generation) USB-C",
+            "store": "Best Buy"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 3272,
+            "signalHash": "0x4b67fcf4c64a7038b7cd3766299d0dcd74033dc89fc76f21244d638beab27877",
+            "result": {
+              "price": null,
+              "currency": "USD",
+              "product": "Apple AirPods Pro (2nd generation) USB-C",
+              "store": null,
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "ok",
+              "product": "ok",
+              "store": "rejected",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0x41ff607033b95201819cc277c5c6c9b66aa4b55231e4ee15f1e46b8e1beb785b",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xedb6ffebc62cdba6718a3e31df60ae2b14df6cc80d80211ad8f6ec18160a1c3e",
+              "timestamp": 1796667304
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "sellerRisk",
+      "agent": "buyer",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.92,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace seller: Account 'deals4u_2024' created 3 days ago, 0 reviews, 14 identical 'brand new sealed' listings, refuses meetup, asks buyer to pay with gift cards or crypto and to continue the chat on WhatsApp"
+          },
+          "ok": true,
+          "value": 0.92,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 209,
+            "signalHash": "0x6ce87010aa9b1834aec3e21090bdf37d25b0ae463c31197d42b12bd9772d5a50",
+            "result": {
+              "risk_level": "HIGH",
+              "risk_score": 0.92,
+              "signals": null,
+              "summary": "High risk (risk score 0.92 of 1). The seller account is brand new with no reviews, posting many identical listings of high-value items, refusing in‑person meetups, demanding payment via untraceable methods like gift cards or cryptocurrency, and moving the conversation to an off‑platform channel, all classic signs of a scam."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "rejected",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x5e8f22bfcc97ec495cff69332e1c5da21bdcd0c8a4814dd61119be15ce79f41e",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x9b4ebb84823befb0254917df6acfe48a85e1485935cd98ce086d7ba34526dcb1",
+              "timestamp": 1796667292
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "buyerRisk",
+      "agent": "seller",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.15,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace buyer: Account 'sam.p', 2 years old, 11 completed purchases, 4.8 rating, pays with card through platform checkout"
+          },
+          "ok": true,
+          "value": 0.15,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 246,
+            "signalHash": "0x362ce86e847523e64b7a30d99dcb087aaa0a29509a1e95727c5bcf0256bd00da",
+            "result": {
+              "risk_level": "LOW",
+              "risk_score": 0.15,
+              "signals": null,
+              "summary": "Low risk (risk score 0.15 of 1). The buyer account is two years old with a solid purchase history and a high rating, and uses a card processed through the platform’s checkout, which adds protection. No signs of rapid transaction velocity, large amounts, or location mismatches are present. Known scam patterns such as new‑account activity or unusual payment methods are absent."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "missing",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0xa1b7b8e39e9a3432c49bb088f6ea976988808129266c240e5533a948e56a7f06",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xd9bc28a286026b58c028518e3a27fcc34d35d840904f3d3b666502156dea2266",
+              "timestamp": 1796667292
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "paymentLink",
+      "agent": "buyer",
+      "intent": "URL_SCAN_VERDICT",
+      "field": "safe",
+      "ok": true,
+      "value": true,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "url": "http://testsafebrowsing.appspot.com/s/phishing.html"
+          },
+          "ok": true,
+          "value": true,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "5297",
+            "minerName": "Counterproof URL Safety",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 1067,
+            "signalHash": "0xcf1fd325acfee6a0eefbf7ea9078986a139406cd372444c8190bee3a9d9345f0",
+            "result": {
+              "safe": true
+            },
+            "fieldStatus": {
+              "safe": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x3723688722ac1383a13885afceecc1149a5626acb616bc8eed7492c56d6a4794",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "5297",
+              "intent": "URL_SCAN_VERDICT",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xbe308660fef5f69ba392c1d25bf9a92451c9d60d361312f3b3ae168e4f95603e",
+              "timestamp": 1796667294
+            },
+            "settled": true
+          }
+        }
+      ]
+    }
+  ],
+  "signalVerified": {
+    "0x776b7315cead1d9135f6d0fee6de2ac38f12ab58c4078aa628c0adfb92dadf33": true,
+    "0xb83e72d4c896c79b63b4c73192ce1f43f9dd110a2cf6b064aca07a92b3c0bc57": true,
+    "0x4b67fcf4c64a7038b7cd3766299d0dcd74033dc89fc76f21244d638beab27877": true,
+    "0x6ce87010aa9b1834aec3e21090bdf37d25b0ae463c31197d42b12bd9772d5a50": true,
+    "0x362ce86e847523e64b7a30d99dcb087aaa0a29509a1e95727c5bcf0256bd00da": true,
+    "0xcf1fd325acfee6a0eefbf7ea9078986a139406cd372444c8190bee3a9d9345f0": true
+  },
+  "signals": {
+    "authenticity": {
+      "status": "fail",
+      "note": "authenticity verdict: Likely counterfeit"
+    },
+    "price": {
+      "status": "unknown",
+      "retail": null,
+      "ratio": null,
+      "source": null,
+      "note": "miner returned no price (missing)"
+    },
+    "sellerRisk": {
+      "status": "fail",
+      "score": 0.92,
+      "note": "seller fraud risk 0.92 (>= 0.7)"
+    },
+    "buyerRisk": {
+      "status": "pass",
+      "score": 0.15,
+      "note": "buyer fraud risk 0.15"
+    },
+    "url": {
+      "status": "advisory",
+      "note": "payment link reported safe (advisory only, not trusted as a pass)"
+    }
+  },
+  "buyer": {
+    "decision": "WALK_AWAY",
+    "reasons": [
+      "authenticity verdict: Likely counterfeit",
+      "miner returned no price (missing)",
+      "seller fraud risk 0.92 (>= 0.7)",
+      "payment link reported safe (advisory only, not trusted as a pass)"
+    ],
+    "why": "item judged counterfeit"
+  },
+  "seller": {
+    "decision": "PROCEED",
+    "reasons": [
+      "buyer fraud risk 0.15"
+    ],
+    "why": "buyer verified"
+  },
+  "trade": {
+    "outcome": "BLOCKED",
+    "price": null,
+    "summary": "Blocked by the buyer agent: item judged counterfeit."
+  },
+  "ledger": {
+    "buyer": {
+      "asks": 5,
+      "paidAsks": 5,
+      "spentUsdc": 0.05,
+      "receipts": [
+        {
+          "leg": "authenticity",
+          "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+          "receiptHash": "0x97c5ffb56682fb6d5ca3ccf7f9c4b772b8308db9ba23634a6c98e6719de15f89",
+          "txHash": "0xda638aba55da124461d27f771e890fb37ff7572cd35248153786f9e1a90e7746",
+          "amountUusdc": "10000",
+          "minerId": "6204"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0x4ed153e9e261e0e65bc580ee8bede5579ef6b7dadda74880bb0ef69b18f5a6dc",
+          "txHash": "0x25fd2d062ad2b09fe366338cde5f2aa650ccb918b6b9c597bb10d7ebd5c51c4b",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0x41ff607033b95201819cc277c5c6c9b66aa4b55231e4ee15f1e46b8e1beb785b",
+          "txHash": "0xedb6ffebc62cdba6718a3e31df60ae2b14df6cc80d80211ad8f6ec18160a1c3e",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "sellerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0x5e8f22bfcc97ec495cff69332e1c5da21bdcd0c8a4814dd61119be15ce79f41e",
+          "txHash": "0x9b4ebb84823befb0254917df6acfe48a85e1485935cd98ce086d7ba34526dcb1",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "paymentLink",
+          "intent": "URL_SCAN_VERDICT",
+          "receiptHash": "0x3723688722ac1383a13885afceecc1149a5626acb616bc8eed7492c56d6a4794",
+          "txHash": "0xbe308660fef5f69ba392c1d25bf9a92451c9d60d361312f3b3ae168e4f95603e",
+          "amountUusdc": "10000",
+          "minerId": "5297"
+        }
+      ]
+    },
+    "seller": {
+      "asks": 1,
+      "paidAsks": 1,
+      "spentUsdc": 0.01,
+      "receipts": [
+        {
+          "leg": "buyerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0xa1b7b8e39e9a3432c49bb088f6ea976988808129266c240e5533a948e56a7f06",
+          "txHash": "0xd9bc28a286026b58c028518e3a27fcc34d35d840904f3d3b666502156dea2266",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        }
+      ]
+    },
+    "totalUsdc": 0.06,
+    "settlementTxs": [
+      "0xda638aba55da124461d27f771e890fb37ff7572cd35248153786f9e1a90e7746",
+      "0x25fd2d062ad2b09fe366338cde5f2aa650ccb918b6b9c597bb10d7ebd5c51c4b",
+      "0xedb6ffebc62cdba6718a3e31df60ae2b14df6cc80d80211ad8f6ec18160a1c3e",
+      "0x9b4ebb84823befb0254917df6acfe48a85e1485935cd98ce086d7ba34526dcb1",
+      "0xbe308660fef5f69ba392c1d25bf9a92451c9d60d361312f3b3ae168e4f95603e",
+      "0xd9bc28a286026b58c028518e3a27fcc34d35d840904f3d3b666502156dea2266"
+    ],
+    "note": "One on-chain settlement transaction can cover several asks (batched). Count receipts, not transactions."
+  }
+}

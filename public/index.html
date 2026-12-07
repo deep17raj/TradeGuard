@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeGuard: marketplace agents that verify each other</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1c1b19; --muted: #6b6860; --line: #e3e0d8;
+    --buyer: #2f5fd0; --seller: #a2531e; --ok: #1f7a4d; --warn: #a86a00; --bad: #b3261e; --unk: #6b6860;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 22px 28px 14px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); flex: 1 1 380px; }
+  .net { font: 12px var(--mono); color: var(--muted); }
+  main { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 20px; padding: 20px 28px 40px; max-width: 1400px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+  label small { font-weight: 400; color: var(--muted); }
+  input, textarea { width: 100%; font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+  textarea { min-height: 64px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .samples { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  button { font: inherit; border-radius: 6px; border: 1px solid var(--line); background: #fff; padding: 6px 10px; cursor: pointer; color: var(--ink); }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); width: 100%; padding: 10px; margin-top: 14px; font-weight: 600; }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .cost { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .agents { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .agents { grid-template-columns: 1fr; } }
+  .agent h3 { margin: 0 0 2px; font-size: 16px; }
+  .agent.buyer h3 { color: var(--buyer); } .agent.seller h3 { color: var(--seller); }
+  .agent .sub { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+  .leg { border-top: 1px solid var(--line); padding: 10px 0; }
+  .leg .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .intent { font: 12px var(--mono); }
+  .val { font-weight: 600; }
+  .meta { font-size: 12px; color: var(--muted); word-break: break-all; }
+  .meta a { color: inherit; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; color: #fff; background: var(--unk); white-space: nowrap; }
+  .pill.ok { background: var(--ok); } .pill.warn { background: var(--warn); } .pill.bad { background: var(--bad); } .pill.busy { background: #999; }
+  .decision { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg); }
+  .decision b { display: block; }
+  .outcome { margin-top: 16px; text-align: center; padding: 22px 18px; }
+  .outcome .big { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; }
+  .outcome.ok .big { color: var(--ok); } .outcome.warn .big { color: var(--warn); } .outcome.bad .big { color: var(--bad); }
+  .ledger { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; text-align: left; }
+  .ledger div { background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+  .ledger span { display: block; font-size: 12px; color: var(--muted); }
+  .ledger strong { font-size: 18px; }
+  .txs { margin-top: 10px; font: 12px var(--mono); text-align: left; word-break: break-all; }
+  .txs a { color: var(--muted); }
+  .history { margin-top: 20px; }
+  .history table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .history td, .history th { text-align: left; padding: 6px 4px; border-top: 1px solid var(--line); }
+  .history th { color: var(--muted); font-weight: 600; }
+  .history tr.click { cursor: pointer; } .history tr.click:hover { background: var(--bg); }
+  .err { color: var(--bad); font-weight: 600; margin-top: 10px; }
+  .empty { color: var(--muted); font-size: 14px; padding: 8px 0; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TradeGuard</h1>
+  <p>A buyer agent and a seller agent each <b>buy verification through Telegraph</b> before a used-goods trade clears. Every check is paid per request with x402 and carries a receipt.</p>
+  <span class="net" id="net">loading...</span>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <h2>Listing</h2>
+      <div class="samples" id="samples"></div>
+      <form id="form">
+        <label>Item <small>what is being sold</small></label>
+        <input name="item" required maxlength="160">
+        <div class="row">
+          <div><label>Serial / ID <small>optional</small></label><input name="identifier" maxlength="64"></div>
+          <div><label>Asking price (USD)</label><input name="askingPrice" type="number" step="0.01" min="0.01" required></div>
+        </div>
+        <div class="row">
+          <div><label>Retailer to price against</label><input name="store" maxlength="60" placeholder="Amazon"></div>
+          <div><label>Fallback retailer</label><input name="fallbackStore" maxlength="60" placeholder="Best Buy"></div>
+        </div>
+        <label>Seller profile <small>what the buyer agent sees</small></label>
+        <textarea name="sellerProfile" required maxlength="400"></textarea>
+        <label>Buyer profile <small>what the seller agent sees</small></label>
+        <textarea name="buyerProfile" required maxlength="400"></textarea>
+        <div class="row">
+          <div><label>Seller floor <small>optional</small></label><input name="sellerFloor" type="number" step="0.01" min="0.01"></div>
+          <div><label>Buyer's reference <small>optional, used only if no price is verified</small></label><input name="referencePrice" type="number" step="0.01" min="0.01"></div>
+        </div>
+        <label>Payment link <small>optional, advisory scan</small></label>
+        <input name="paymentLink" maxlength="300" placeholder="https://...">
+        <button class="primary" id="go" type="submit">Run both agents</button>
+        <div class="cost" id="cost">About $0.01 per check, 4 to 6 checks per trade. Testnet USDC only.</div>
+        <div class="err" id="err"></div>
+      </form>
+    </div>
+    <div class="card history">
+      <h2>Saved trades <small style="text-transform:none;letter-spacing:0">(click to replay for free)</small></h2>
+      <div id="history" class="empty">No trades yet.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="agents">
+      <div class="card agent buyer">
+        <h3>Buyer agent</h3>
+        <div class="sub">Pays to check the item, the price and the seller.</div>
+        <div id="buyerLegs"><div class="empty">Waiting for a listing.</div></div>
+        <div id="buyerDecision"></div>
+      </div>
+      <div class="card agent seller">
+        <h3>Seller agent</h3>
+        <div class="sub">Pays to check the buyer before agreeing.</div>
+        <div id="sellerLegs"><div class="empty">Waiting for a listing.</div></div>
+        <div id="sellerDecision"></div>
+      </div>
+    </div>
+    <div class="card outcome" id="outcome" hidden></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const usd = (n) => `$${Number(n).toFixed(2)}`;
+const short = (h) => (h ? `${h.slice(0, 10)}...${h.slice(-6)}` : "");
+let cfg = {};
+let samples = [];
+const LEG_LABEL = { authenticity: "Is the item genuine?", shelfPrice: "What does it sell for new?", sellerRisk: "Is the seller risky?", buyerRisk: "Is the buyer risky?", paymentLink: "Is the payment link safe?" };
+const DECISION_CLASS = { PROCEED: "ok", RENEGOTIATE: "warn", HOLD: "warn", WALK_AWAY: "bad" };
+const OUTCOME_CLASS = { CLEARED: "ok", CLEARED_AT_COUNTER: "ok", HOLD_FOR_REVIEW: "warn", NO_DEAL: "warn", BLOCKED: "bad" };
+
+async function init() {
+  cfg = await (await fetch("/api/config")).json();
+  $("net").textContent = cfg.wallet ? `${cfg.network} · wallet ${short(cfg.wallet)} · cap ${usd(cfg.maxPaymentUsdc / 1e6)}/ask, ${usd(cfg.spendCapUsdc / 1e6)}/session` : `No wallet: ${cfg.walletError}`;
+  samples = await (await fetch("/api/samples")).json();
+  $("samples").innerHTML = samples.map((s, i) => `<button type="button" data-i="${i}">${esc(s.name.replace(/-/g, " "))}</button>`).join("");
+  $("samples").onclick = (e) => { const i = e.target.dataset.i; if (i !== undefined) fill(samples[i].input); };
+  if (samples[0]) fill(samples[0].input);
+  loadHistory();
+}
+
+function fill(input) {
+  const f = $("form");
+  for (const el of f.elements) if (el.name) el.value = input[el.name] ?? "";
+}
+
+function legHtml(l, state) {
+  if (state === "buying" || state === "retrying") {
+    return `<div class="leg"><div class="top"><span>${esc(LEG_LABEL[l.name] || l.name)}</span><span class="pill busy">${state === "retrying" ? "retrying" : "buying"}</span></div><div class="intent">${esc(l.intent)}</div>${l.note ? `<div class="meta">${esc(l.note)}</div>` : ""}</div>`;
+  }
+  const last = l.attempts[l.attempts.length - 1];
+  const p = last.purchase;
+  const val = l.ok ? (typeof l.value === "number" && l.name === "shelfPrice" ? usd(l.value) : String(l.value)) : "unknown";
+  const cls = !l.ok ? "" : judge(l);
+  const paid = l.attempts.filter((a) => a.purchase).length;
+  const receipts = l.attempts.filter((a) => a.purchase).map((a) => {
+    const r = a.purchase.receipt || {};
+    const tx = r.tx_hash && cfg.explorerTx ? `<a href="${cfg.explorerTx}${esc(r.tx_hash)}" target="_blank" rel="noopener">tx ${esc(short(r.tx_hash))}</a>` : "";
+    return `receipt ${esc(short(r.receipt_hash))} ${tx}`;
+  }).join("<br>");
+  return `<div class="leg"><div class="top"><span>${esc(LEG_LABEL[l.name] || l.name)}</span><span class="pill ${cls}">${esc(val)}</span></div>
+    <div class="intent">${esc(l.intent)}</div>
+    ${l.ok ? "" : `<div class="meta">${esc(l.error)}</div>`}
+    ${p ? `<div class="meta">miner ${esc(p.minerId)} ${esc(p.minerName || "")} · ${paid} paid ask${paid > 1 ? "s" : ""} · ${p.durationMs ?? "?"} ms</div>` : ""}
+    ${receipts ? `<div class="meta">${receipts}</div>` : ""}</div>`;
+}
+
+function judge(l) {
+  if (l.name === "authenticity") return /counterfeit/i.test(l.value) ? "bad" : /authentic/i.test(l.value) ? "ok" : "warn";
+  if (l.name === "sellerRisk" || l.name === "buyerRisk") return l.value >= 0.7 ? "bad" : l.value >= 0.4 ? "warn" : "ok";
+  if (l.name === "paymentLink") return l.value === false ? "bad" : "warn";
+  return "ok";
+}
+
+const legs = {};
+function renderLegs() {
+  for (const agent of ["buyer", "seller"]) {
+    const list = Object.values(legs).filter((x) => x.agent === agent);
+    $(`${agent}Legs`).innerHTML = list.map((x) => legHtml(x.leg || x, x.state)).join("") || '<div class="empty">No checks.</div>';
+  }
+}
+
+function decisionHtml(d) {
+  return `<div class="decision"><span class="pill ${DECISION_CLASS[d.decision] || ""}">${esc(d.decision.replace("_", " "))}</span><b>${esc(d.why)}</b>
+    <div class="meta">${d.reasons.filter(Boolean).map(esc).join("<br>")}</div></div>`;
+}
+
+function renderRecord(r, replay) {
+  for (const k of Object.keys(legs)) delete legs[k];
+  for (const l of r.legs) legs[l.name] = { agent: l.agent, state: "done", leg: l };
+  renderLegs();
+  $("buyerDecision").innerHTML = decisionHtml(r.buyer);
+  $("sellerDecision").innerHTML = decisionHtml(r.seller);
+  const verified = Object.values(r.signalVerified).filter(Boolean).length;
+  const o = $("outcome");
+  o.hidden = false;
+  o.className = `card outcome ${OUTCOME_CLASS[r.trade.outcome] || ""}`;
+  o.innerHTML = `<div class="big">${esc(r.trade.outcome.replace(/_/g, " "))}</div>
+    <div>${esc(r.trade.summary)}</div>
+    <div class="ledger">
+      <div><span>Buyer agent spent</span><strong>${usd(r.ledger.buyer.spentUsdc)}</strong><span>${r.ledger.buyer.paidAsks} paid asks</span></div>
+      <div><span>Seller agent spent</span><strong>${usd(r.ledger.seller.spentUsdc)}</strong><span>${r.ledger.seller.paidAsks} paid ask${r.ledger.seller.paidAsks === 1 ? "" : "s"}</span></div>
+      <div><span>Cost of this trade's trust</span><strong>${usd(r.ledger.totalUsdc)}</strong><span>${verified}/${Object.keys(r.signalVerified).length} signals verified on the node</span></div>
+    </div>
+    <div class="txs">${r.ledger.settlementTxs.map((t) => (cfg.explorerTx ? `<a href="${cfg.explorerTx}${esc(t)}" target="_blank" rel="noopener">settlement ${esc(t)}</a>` : esc(t))).join("<br>")}</div>
+    <div class="note">${esc(r.network)} · record ${esc(r.id)}${replay ? ` · free replay: ${replay.match ? "same outcome" : "MISMATCH"}` : ""}. ${esc(r.ledger.note)}</div>`;
+}
+
+async function loadHistory() {
+  const rows = await (await fetch("/api/records")).json();
+  if (!rows.length) return;
+  $("history").className = "";
+  $("history").innerHTML = `<table><tr><th>When (UTC)</th><th>Item</th><th>Outcome</th><th>Cost</th></tr>${rows
+    .map((r) => `<tr class="click" data-id="${esc(r.id)}"><td>${esc(r.createdAt.slice(5, 16).replace("T", " "))}</td><td>${esc(r.item.slice(0, 34))} @ ${usd(r.askingPrice)}</td><td><span class="pill ${OUTCOME_CLASS[r.outcome] || ""}">${esc(r.outcome.replace(/_/g, " "))}</span></td><td>${usd(r.totalUsdc)}</td></tr>`)
+    .join("")}</table>`;
+  $("history").onclick = async (e) => {
+    const tr = e.target.closest("tr[data-id]");
+    if (!tr) return;
+    const { record, replay } = await (await fetch(`/api/records/${tr.dataset.id}`)).json();
+    fill(record.input);
+    renderRecord(record, replay);
+  };
+}
+
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  $("err").textContent = "";
+  const body = {};
+  for (const el of e.target.elements) if (el.name && el.value.trim() !== "") body[el.name] = el.value.trim();
+  for (const k of Object.keys(legs)) delete legs[k];
+  $("buyerDecision").innerHTML = $("sellerDecision").innerHTML = "";
+  $("outcome").hidden = true;
+  $("go").disabled = true;
+  $("go").textContent = "Agents are buying intelligence...";
+  try {
+    const res = await fetch("/api/trade?stream=1", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      throw new Error(`${j.error || res.status}${j.chargedAnything === false ? " (nothing was charged)" : ""}`);
+    }
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 1);
+        if (!line.trim()) continue;
+        const ev = JSON.parse(line);
+        if (ev.type === "plan") { for (const l of ev.legs) legs[l.name] = { ...l, state: "buying" }; renderLegs(); }
+        else if (ev.type === "leg") { legs[ev.name] = { ...legs[ev.name], ...ev, state: ev.state === "failed" ? "done" : ev.state }; renderLegs(); }
+        else if (ev.type === "decision") { renderRecord(ev.record); loadHistory(); }
+        else if (ev.type === "error") throw new Error(`${ev.error}${ev.chargedAnything === false ? " (nothing was charged)" : ""}`);
+      }
+    }
+  } catch (err) {
+    $("err").textContent = err.message;
+  } finally {
+    $("go").disabled = false;
+    $("go").textContent = "Run both agents";
+  }
+};
+
+init();
+</script>
+</body>
+</html>
