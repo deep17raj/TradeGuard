@@ -33,7 +33,7 @@ All of these are saved in [`records/`](records). Each one can be replayed for fr
 | Canon EOS R6 II, buyer with a cashier's-check overpayment scheme | **BLOCKED** by the seller agent | Buyer risk 0.92 | $0.05 |
 | Sony WH-1000XM5, no buyer reference price | **HOLD_FOR_REVIEW** | Retail price could not be verified (see "Known miner defects") | $0.05 |
 
-Totals across 9 saved trades: 47 paid asks, $0.47 test USDC, 43 distinct settlement transactions. All 47 signal hashes came back verified by the node (`GET /engine/v1/signal/:hash`).
+Totals across 10 saved trades: 52 paid asks, $0.52 test USDC, 47 distinct settlement transactions. All 52 signal hashes came back verified by the node (`GET /engine/v1/signal/:hash`).
 
 **Important caveat:** in every live run above, the shelf-price miner returned no price (see "Known miner defects"). So the price comparisons in the CLEARED and CLEARED_AT_COUNTER rows used the buyer's own reference price, and the records label it `buyer-supplied`. Authenticity and both fraud-risk checks were real Telegraph answers. When a verified price does come back, it replaces the buyer's reference automatically.
 
@@ -121,7 +121,7 @@ listing ─┬─ buyer agent ──► POST /engine/v1/ask  PRODUCT_AUTHENTICIT
 
 ## Known miner defects observed (honest results)
 
-1. **`LIVE_SHELF_PRICE_GENERAL`: the rank-1 miner (6121, TxLens) returned no price for 18 of 18 asks and every one was billed.** We tried product names, a UPC and a retailer URL across Amazon, Walmart and Best Buy. TradeGuard handles this by retrying one other retailer, then using the buyer's own reference price (clearly labelled) or holding the trade.
+1. **`LIVE_SHELF_PRICE_GENERAL`: the rank-1 miner (6121, TxLens) returned no price for 20 of 20 asks in `records/` (24 counting our earlier probes) and every one was billed.** We tried product names, a UPC and a retailer URL across Amazon, Walmart and Best Buy. TradeGuard handles this by retrying one other retailer, then using the buyer's own reference price (clearly labelled) or holding the trade.
 2. **`URL_SCAN_VERDICT` called Google's Safe Browsing phishing test page "safe".** This is the same failure as [telegraphprotocol/bounties#226](https://github.com/telegraphprotocol/bounties/issues/226), so TradeGuard treats a "safe" answer as advice only, never as a pass.
 3. **`PRODUCT_AUTHENTICITY_GENERAL` is sensitive to phrasing.** When the price was included in the question ("used, listed for $240"), the miner judged a normal Switch "Likely counterfeit". The intent is defined as a serial/registry check, so we now send only the item and its ID; price is judged by its own check. The earlier records are kept in `records/` as evidence.
 4. **`FRAUD_RISK_GENERAL` `risk_level` is often `rejected` by the node.** TradeGuard uses `risk_score` (0 to 1), which is consistently `ok`.
