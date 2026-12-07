@@ -158,3 +158,31 @@ test("spend cap refuses before paying", async () => {
   await assert.rejects(client.ask("FRAUD_RISK_GENERAL", { subject: "b" }), /Spend cap reached/);
   assert.equal(paid, 1);
 });
+
+test("default caps allow at least 15 back-to-back trades on one client (parallel legs reserve the cap)", async () => {
+  const receipt = Buffer.from(JSON.stringify({ amount_uusdc: "10000", receipt_hash: "0xr", tx_hash: "0xt" })).toString("base64");
+  const answer = { PRODUCT_AUTHENTICITY_GENERAL: { verdict: "Authentic" }, LIVE_SHELF_PRICE_GENERAL: { price: 349, currency: "USD" }, FRAUD_RISK_GENERAL: { risk_score: 0.1 }, URL_SCAN_VERDICT: { safe: true } };
+  const client = createClient({
+    cfg: { ...config, maxAmountPerPayment: 20000, spendCapUsdc: 1000000, maxBudgetUsdc: 0 },
+    plainFetch: async () => new Response("{}", { status: 404 }),
+    fetchWithPayment: async (_url, init) => {
+      const { intent } = JSON.parse(init.body);
+      await new Promise((r) => setTimeout(r, 1));
+      const result = answer[intent];
+      return new Response(JSON.stringify({ result, field_status: Object.fromEntries(Object.keys(result).map((k) => [k, "ok"])) }), { status: 200, headers: { "x-telegraph-receipt": receipt } });
+    },
+  });
+  for (let i = 0; i < 15; i++) {
+    const r = await runTrade(client, { ...sample, paymentLink: "https://example.com/pay" });
+    assert.equal(r.trade.outcome, "CLEARED", `trade ${i + 1} should not hit the spend cap`);
+  }
+  assert.equal(client.committed(), 15 * 5 * 10000);
+});
+
+test("a deal cleared on the buyer's own reference price says so", async () => {
+  const c = fakeClient((intent, params) => (intent === "LIVE_SHELF_PRICE_GENERAL" ? { result: { price: null } } : good(intent, params)));
+  const r = await runTrade(c, { ...sample, referencePrice: 349 });
+  assert.match(r.trade.summary, /buyer's own reference/);
+  const v = await runTrade(fakeClient(good), sample);
+  assert.doesNotMatch(v.trade.summary, /reference/);
+});

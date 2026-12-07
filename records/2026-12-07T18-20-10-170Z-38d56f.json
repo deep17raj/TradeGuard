@@ -1,0 +1,419 @@
+{
+  "id": "2026-12-07T18-20-10-170Z-38d56f",
+  "app": "TradeGuard",
+  "mission": "07 Consumer Platform: marketplace agents that verify each other",
+  "createdAt": "2026-12-07T18:20:10.170Z",
+  "durationMs": 18971,
+  "network": "Base Sepolia (testnet)",
+  "chain": "eip155:84532",
+  "node": "https://devnode.telegraphprotocol.com",
+  "payer": "0x0EAa767D70D81DdD4Ab3acD901Dda2d504C3AA38",
+  "thresholds": {
+    "tooCheapRatio": 0.35,
+    "overpricedRatio": 0.9,
+    "counterRatio": 0.7,
+    "riskBlock": 0.7,
+    "riskCaution": 0.4
+  },
+  "input": {
+    "item": "Canon EOS R6 Mark II camera body",
+    "identifier": "082021001234",
+    "askingPrice": 1650,
+    "store": "B&H Photo",
+    "fallbackStore": "Best Buy",
+    "sellerProfile": "Account 'lens.and.light', 7 years on the marketplace, 130 completed sales, 5.0 rating, verified ID, ships with tracking or local pickup",
+    "buyerProfile": "Account 'quickbuy7781' created today, no purchase history, insists on paying by overpaying with a cashier's check and asks the seller to refund the difference by wire, wants shipping to a freight forwarder address",
+    "sellerFloor": 1500,
+    "referencePrice": 2499,
+    "paymentLink": ""
+  },
+  "legs": [
+    {
+      "name": "authenticity",
+      "agent": "buyer",
+      "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+      "field": "verdict",
+      "ok": true,
+      "value": "Authentic",
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "product": "Canon EOS R6 Mark II camera body, serial/ID 082021001234"
+          },
+          "ok": true,
+          "value": "Authentic",
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6204",
+            "minerName": "ChainSight — Universal Intelligence & Data Oracle",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 1351,
+            "signalHash": "0xb715adac403f3af5db6e24aa79f247783c8ef3bac063292ee3a0ae4e7d47dd28",
+            "result": {
+              "product": null,
+              "verdict": "Authentic",
+              "authentic": true,
+              "evidence": [
+                "The listing provides a specific, correctly formatted Canon serial/ID number consistent with authentic EOS R6 Mark II bodies, and there are no obvious signs of falsification."
+              ]
+            },
+            "fieldStatus": {
+              "product": "rejected",
+              "verdict": "ok",
+              "authentic": "ok",
+              "evidence": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x558ea426191bc88000ba11a065253063f1b1c92d563c860b6a4f0cfc9bd9b531",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6204",
+              "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xcb33f91a149c4775dc8ff94b8049003905a88bbbfce001a69cdbf7913a5fa448",
+              "timestamp": 1796667619
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "shelfPrice",
+      "agent": "buyer",
+      "intent": "LIVE_SHELF_PRICE_GENERAL",
+      "field": "price",
+      "ok": false,
+      "value": null,
+      "error": "miner returned no price (missing)",
+      "attempts": [
+        {
+          "params": {
+            "product": "Canon EOS R6 Mark II camera body",
+            "store": "B&H Photo"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 617,
+            "signalHash": "0x04e1f60021fdc99804f0b605afd99121f0133800068db68357b9b8f7133d83f2",
+            "result": {
+              "price": null,
+              "currency": "USD",
+              "product": "Canon EOS R6 Mark II camera body",
+              "store": "B&H Photo",
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "ok",
+              "product": "ok",
+              "store": "ok",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0x59f09adc278f3d2cac21281eb3c73be31f153fdb0b0a936a908ec235203af294",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xa7df27c4aa687be57434ebee6fec1ca1ee6163c42dbd4b67a37ec567dec7e9cb",
+              "timestamp": 1796667618
+            },
+            "settled": true
+          }
+        },
+        {
+          "params": {
+            "product": "Canon EOS R6 Mark II camera body",
+            "store": "Best Buy"
+          },
+          "ok": false,
+          "value": null,
+          "error": "miner returned no price (missing)",
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 646,
+            "signalHash": "0x866cf9c3daa5c3cda9cf6c97d98154e504e86257be7311b20c45c5551eeaec92",
+            "result": {
+              "price": null,
+              "currency": null,
+              "product": "Canon EOS R6 Mark II camera body",
+              "store": null,
+              "date": null
+            },
+            "fieldStatus": {
+              "price": "missing",
+              "currency": "missing",
+              "product": "ok",
+              "store": "rejected",
+              "date": "missing"
+            },
+            "receipt": {
+              "receipt_hash": "0x947aa9f87c1df2dd1a408c438f4c278d6077299251b750bd5820336161e8da6b",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "LIVE_SHELF_PRICE_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x964396d8464d6a16a3744e6df0e987ee049a28a3d62bfc8ed09a8afeaf619512",
+              "timestamp": 1796667627
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "sellerRisk",
+      "agent": "buyer",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.15,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace seller: Account 'lens.and.light', 7 years on the marketplace, 130 completed sales, 5.0 rating, verified ID, ships with tracking or local pickup"
+          },
+          "ok": true,
+          "value": 0.15,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 190,
+            "signalHash": "0x9b58ccaf980fd1c0142e37cb01981ab9e5a8a35589dc1fb3c1dd365f6f89da2f",
+            "result": {
+              "risk_level": "LOW",
+              "risk_score": 0.15,
+              "signals": null,
+              "summary": "Low risk (risk score 0.15 of 1). The seller has a seven‑year track record, 130 completed sales, a perfect 5.0 rating, and a verified ID, indicating established and trustworthy behavior. Shipping with tracking or offering local pickup further reduces fraud potential. No unusual transaction amount or velocity is mentioned."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "missing",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x6207d0ee3c1751480484535d064ffe5598647d485037989bcdf38e3a00938908",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0xcb33f91a149c4775dc8ff94b8049003905a88bbbfce001a69cdbf7913a5fa448",
+              "timestamp": 1796667616
+            },
+            "settled": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "buyerRisk",
+      "agent": "seller",
+      "intent": "FRAUD_RISK_GENERAL",
+      "field": "risk_score",
+      "ok": true,
+      "value": 0.92,
+      "error": null,
+      "attempts": [
+        {
+          "params": {
+            "subject": "Peer-to-peer marketplace buyer: Account 'quickbuy7781' created today, no purchase history, insists on paying by overpaying with a cashier's check and asks the seller to refund the difference by wire, wants shipping to a freight forwarder address"
+          },
+          "ok": true,
+          "value": 0.92,
+          "error": null,
+          "paid": true,
+          "purchase": {
+            "minerId": "6121",
+            "minerName": "TxLens",
+            "ownMiner": false,
+            "costUsd": 0.01,
+            "durationMs": 194,
+            "signalHash": "0x952479b05d1f486bf919a901f1235d30697904362e935453af9487df6b66b1d7",
+            "result": {
+              "risk_level": "HIGH",
+              "risk_score": 0.92,
+              "signals": null,
+              "summary": "High risk (risk score 0.92 of 1). The buyer account was just created today with no purchase history, indicating a new‑account behavior. The request to overpay with a cashier’s check and then refund the difference by wire is a known scam pattern. Shipping to a freight forwarder address adds difficulty in tracing the goods."
+            },
+            "fieldStatus": {
+              "risk_level": "ok",
+              "risk_score": "ok",
+              "signals": "rejected",
+              "summary": "ok"
+            },
+            "receipt": {
+              "receipt_hash": "0x9f1f42d65faf4f1d2220bce5865428df1f578c9b0c3afe1be0ad57de8dd7197d",
+              "rail": "x402",
+              "payer": "0x0eaa767d70d81ddd4ab3acd901dda2d504c3aa38",
+              "miner": "6121",
+              "intent": "FRAUD_RISK_GENERAL",
+              "amount_uusdc": "10000",
+              "epoch_id": 0,
+              "settlement": "onchain",
+              "chain": "eip155:84532",
+              "tx_hash": "0x5a6945e586345fff7cd3355f458889f0e7c865af33e6b3ba97fe14c43371bd4e",
+              "timestamp": 1796667616
+            },
+            "settled": true
+          }
+        }
+      ]
+    }
+  ],
+  "signalVerified": {
+    "0xb715adac403f3af5db6e24aa79f247783c8ef3bac063292ee3a0ae4e7d47dd28": true,
+    "0x04e1f60021fdc99804f0b605afd99121f0133800068db68357b9b8f7133d83f2": true,
+    "0x866cf9c3daa5c3cda9cf6c97d98154e504e86257be7311b20c45c5551eeaec92": true,
+    "0x9b58ccaf980fd1c0142e37cb01981ab9e5a8a35589dc1fb3c1dd365f6f89da2f": true,
+    "0x952479b05d1f486bf919a901f1235d30697904362e935453af9487df6b66b1d7": true
+  },
+  "signals": {
+    "authenticity": {
+      "status": "pass",
+      "note": "authenticity verdict: Authentic"
+    },
+    "price": {
+      "status": "fair",
+      "retail": 2499,
+      "ratio": 0.6602641056422569,
+      "source": "buyer-supplied",
+      "note": "asking price is 66% of buyer-supplied (unverified) retail 2499.00: fair"
+    },
+    "sellerRisk": {
+      "status": "pass",
+      "score": 0.15,
+      "note": "seller fraud risk 0.15"
+    },
+    "buyerRisk": {
+      "status": "fail",
+      "score": 0.92,
+      "note": "buyer fraud risk 0.92 (>= 0.7)"
+    },
+    "url": {
+      "status": "skipped",
+      "note": "no payment link supplied"
+    }
+  },
+  "buyer": {
+    "decision": "PROCEED",
+    "reasons": [
+      "authenticity verdict: Authentic",
+      "asking price is 66% of buyer-supplied (unverified) retail 2499.00: fair",
+      "seller fraud risk 0.15",
+      "no payment link supplied"
+    ],
+    "why": "item and seller verified; price checked against the buyer's own reference"
+  },
+  "seller": {
+    "decision": "WALK_AWAY",
+    "reasons": [
+      "buyer fraud risk 0.92 (>= 0.7)"
+    ],
+    "why": "buyer fraud risk too high"
+  },
+  "trade": {
+    "outcome": "BLOCKED",
+    "price": null,
+    "summary": "Blocked by the seller agent: buyer fraud risk too high."
+  },
+  "ledger": {
+    "buyer": {
+      "asks": 4,
+      "paidAsks": 4,
+      "spentUsdc": 0.04,
+      "receipts": [
+        {
+          "leg": "authenticity",
+          "intent": "PRODUCT_AUTHENTICITY_GENERAL",
+          "receiptHash": "0x558ea426191bc88000ba11a065253063f1b1c92d563c860b6a4f0cfc9bd9b531",
+          "txHash": "0xcb33f91a149c4775dc8ff94b8049003905a88bbbfce001a69cdbf7913a5fa448",
+          "amountUusdc": "10000",
+          "minerId": "6204"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0x59f09adc278f3d2cac21281eb3c73be31f153fdb0b0a936a908ec235203af294",
+          "txHash": "0xa7df27c4aa687be57434ebee6fec1ca1ee6163c42dbd4b67a37ec567dec7e9cb",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "shelfPrice",
+          "intent": "LIVE_SHELF_PRICE_GENERAL",
+          "receiptHash": "0x947aa9f87c1df2dd1a408c438f4c278d6077299251b750bd5820336161e8da6b",
+          "txHash": "0x964396d8464d6a16a3744e6df0e987ee049a28a3d62bfc8ed09a8afeaf619512",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        },
+        {
+          "leg": "sellerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0x6207d0ee3c1751480484535d064ffe5598647d485037989bcdf38e3a00938908",
+          "txHash": "0xcb33f91a149c4775dc8ff94b8049003905a88bbbfce001a69cdbf7913a5fa448",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        }
+      ]
+    },
+    "seller": {
+      "asks": 1,
+      "paidAsks": 1,
+      "spentUsdc": 0.01,
+      "receipts": [
+        {
+          "leg": "buyerRisk",
+          "intent": "FRAUD_RISK_GENERAL",
+          "receiptHash": "0x9f1f42d65faf4f1d2220bce5865428df1f578c9b0c3afe1be0ad57de8dd7197d",
+          "txHash": "0x5a6945e586345fff7cd3355f458889f0e7c865af33e6b3ba97fe14c43371bd4e",
+          "amountUusdc": "10000",
+          "minerId": "6121"
+        }
+      ]
+    },
+    "totalUsdc": 0.05,
+    "settlementTxs": [
+      "0xcb33f91a149c4775dc8ff94b8049003905a88bbbfce001a69cdbf7913a5fa448",
+      "0xa7df27c4aa687be57434ebee6fec1ca1ee6163c42dbd4b67a37ec567dec7e9cb",
+      "0x964396d8464d6a16a3744e6df0e987ee049a28a3d62bfc8ed09a8afeaf619512",
+      "0x5a6945e586345fff7cd3355f458889f0e7c865af33e6b3ba97fe14c43371bd4e"
+    ],
+    "note": "One on-chain settlement transaction can cover several asks (batched). Count receipts, not transactions."
+  }
+}

@@ -37,7 +37,8 @@
   .agent .sub { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
   .leg { border-top: 1px solid var(--line); padding: 10px 0; }
   .leg .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .intent { font: 12px var(--mono); }
+  main > *, .agents > * { min-width: 0; }
+  .intent { font: 12px var(--mono); overflow-wrap: anywhere; }
   .val { font-weight: 600; }
   .meta { font-size: 12px; color: var(--muted); word-break: break-all; }
   .meta a { color: inherit; }

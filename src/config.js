@@ -33,10 +33,10 @@ export const config = {
   asset: process.env.X402_ASSET || "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
   rpcUrl: process.env.RPC_URL || "https://sepolia.base.org",
   privateKey: process.env.EVM_PRIVATE_KEY || "",
-  maxAmountPerPayment: int(process.env.MAX_AMOUNT_PER_PAYMENT, 50000),
+  maxAmountPerPayment: int(process.env.MAX_AMOUNT_PER_PAYMENT, 20000),
   // 0 = do not send max_budget_usdc (Base and Solana reject budgeted asks)
   maxBudgetUsdc: int(process.env.MAX_BUDGET_USDC, 0),
-  spendCapUsdc: int(process.env.SPEND_CAP_USDC, 500000),
+  spendCapUsdc: int(process.env.SPEND_CAP_USDC, 1000000),
   ownMinerIds: (process.env.OWN_MINER_IDS || "").split(",").map((s) => s.trim()).filter(Boolean),
   port: int(process.env.PORT, 8788),
   // Render sets RENDER=true and needs a public bind. Everywhere else stays on loopback unless HOST is set.

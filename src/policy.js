@@ -90,7 +90,7 @@ export function sellerDecision({ buyerRisk }) {
 }
 
 // Combine both agents. Outcomes: CLEARED | CLEARED_AT_COUNTER | NO_DEAL | HOLD_FOR_REVIEW | BLOCKED
-export function settleTrade({ buyer, seller, askingPrice, sellerFloor }) {
+export function settleTrade({ buyer, seller, askingPrice, sellerFloor, priceSource = "verified" }) {
   if (buyer.decision === "WALK_AWAY" || seller.decision === "WALK_AWAY") {
     const who = buyer.decision === "WALK_AWAY" ? "buyer" : "seller";
     return { outcome: "BLOCKED", price: null, summary: `Blocked by the ${who} agent: ${(who === "buyer" ? buyer : seller).why}.` };
@@ -105,9 +105,11 @@ export function settleTrade({ buyer, seller, askingPrice, sellerFloor }) {
       return { outcome: "NO_DEAL", price: null, counter, summary: `Buyer countered at $${counter.toFixed(2)}; the seller set no floor, so the counter goes back to the seller.` };
     }
     if (counter >= sellerFloor) {
-      return { outcome: "CLEARED_AT_COUNTER", price: counter, counter, summary: `Seller agent accepted the buyer's counter of $${counter.toFixed(2)} (floor $${sellerFloor.toFixed(2)}).` };
+      const basis = priceSource === "buyer-supplied" ? " The counter is based on the buyer's own reference price, not a verified retail price." : "";
+      return { outcome: "CLEARED_AT_COUNTER", price: counter, counter, summary: `Seller agent accepted the buyer's counter of $${counter.toFixed(2)} (floor $${sellerFloor.toFixed(2)}).${basis}` };
     }
     return { outcome: "NO_DEAL", price: null, counter, summary: `Buyer countered at $${counter.toFixed(2)}, below the seller's floor of $${sellerFloor.toFixed(2)}.` };
   }
-  return { outcome: "CLEARED", price: askingPrice, summary: `Both agents verified and agreed at $${askingPrice.toFixed(2)}.` };
+  const caveat = priceSource === "buyer-supplied" ? " The price was checked against the buyer's own reference, not a verified retail price." : "";
+  return { outcome: "CLEARED", price: askingPrice, summary: `Both agents agreed at $${askingPrice.toFixed(2)}.${caveat}` };
 }

@@ -27,13 +27,15 @@ All of these are saved in [`records/`](records). Each one can be replayed for fr
 
 | Sample | Outcome | What decided it | Cost |
 |---|---|---|---|
-| Nintendo Switch OLED, $240, established seller | **CLEARED** | Authentic, seller 0.15, buyer 0.15, 69% of retail | $0.05 |
-| Sony WH-1000XM5, $390, established seller | **CLEARED_AT_COUNTER** at $279.30 | Authentic, but asking 98% of retail for a used item, so the buyer countered at 70%; the seller's floor was $220 | $0.05 |
+| Nintendo Switch OLED, $240, established seller | **CLEARED** | Authentic, seller 0.15, buyer 0.15; asking 69% of the buyer's reference price $349 (the paid shelf-price check came back empty) | $0.05 |
+| Sony WH-1000XM5, $390, established seller | **CLEARED_AT_COUNTER** at $279.30 | Authentic, but asking 98% of the buyer's reference price $399 for a used item (shelf-price check empty), so the buyer countered at 70%; the seller's floor was $220 | $0.05 |
 | AirPods Pro, $45, 3-day-old seller wanting gift cards | **BLOCKED** by the buyer agent | Likely counterfeit, seller risk 0.92 | $0.06 |
 | Canon EOS R6 II, buyer with a cashier's-check overpayment scheme | **BLOCKED** by the seller agent | Buyer risk 0.92 | $0.05 |
 | Sony WH-1000XM5, no buyer reference price | **HOLD_FOR_REVIEW** | Retail price could not be verified (see "Known miner defects") | $0.05 |
 
-Totals across 9 saved trades: 47 paid asks, $0.47 test USDC, 43 distinct settlement transactions. Every signal hash checked came back verified by the node (`GET /engine/v1/signal/:hash`).
+Totals across 9 saved trades: 47 paid asks, $0.47 test USDC, 43 distinct settlement transactions. All 47 signal hashes came back verified by the node (`GET /engine/v1/signal/:hash`).
+
+**Important caveat:** in every live run above, the shelf-price miner returned no price (see "Known miner defects"). So the price comparisons in the CLEARED and CLEARED_AT_COUNTER rows used the buyer's own reference price, and the records label it `buyer-supplied`. Authenticity and both fraud-risk checks were real Telegraph answers. When a verified price does come back, it replaces the buyer's reference automatically.
 
 ## Quick start
 
@@ -54,7 +56,7 @@ npm run quote -- scam-listing       # FREE: shows the price of each check, pays 
 npm run trade -- clean-trade        # about $0.05: runs both agents live
 npm run serve                       # web UI at http://127.0.0.1:8788
 npm run replay                      # FREE: recompute every saved decision from records/
-npm test                            # 23 offline tests, no network, no spend
+npm test                            # 25 offline tests, no network, no spend
 ```
 
 ### Try your own listing
@@ -99,8 +101,8 @@ listing ─┬─ buyer agent ──► POST /engine/v1/ask  PRODUCT_AUTHENTICIT
 
 ## Safety and spend controls
 
-- Hard cap per payment: `MAX_AMOUNT_PER_PAYMENT` (default $0.05). The x402 client won't sign anything above it.
-- Session cap: `SPEND_CAP_USDC` (default $0.50 per process). The client refuses to start an ask that could push spend over the cap. That's about 9 trades per server run; raise it in `.env`.
+- Hard cap per payment: `MAX_AMOUNT_PER_PAYMENT` (default $0.02; the current price is $0.01). The x402 client won't sign anything above it.
+- Session cap: `SPEND_CAP_USDC` (default $1.00 per process). The client refuses to start an ask that could push spend over the cap. That covers at least 15 trades per server run (tested); raise it in `.env`.
 - Bad input (missing fields, negative price, non-http link) is rejected **before** any request, so nothing is charged. Tests cover this.
 - Params are clipped to the node's 256-byte on-chain string slot.
 - The web UI binds to `127.0.0.1` and has no login. Don't expose it publicly: anyone who can reach it can spend from the wallet.
@@ -142,7 +144,7 @@ listing ─┬─ buyer agent ──► POST /engine/v1/ask  PRODUCT_AUTHENTICIT
 | [`src/trade.js`](src/trade.js) | Input validation, the purchase plan for both agents, retries, ledgers, records, replay |
 | [`src/telegraph.js`](src/telegraph.js) | Telegraph x402 client: ask, free quote, signal check, spend cap |
 | [`src/cli.js`](src/cli.js), [`src/server.js`](src/server.js), [`public/index.html`](public/index.html) | CLI, local API (streams progress as NDJSON) and web UI |
-| [`test/`](test) | 23 offline tests: policy, pipeline, failure paths, spend cap, replay |
+| [`test/`](test) | 25 offline tests: policy, pipeline, failure paths, spend cap, replay |
 | [`records/`](records) | Every live trade: input, both agents' purchases, receipts, decisions |
 
 **Reused code (disclosed):** `src/telegraph.js`, `src/config.js` and `scripts/` are adapted from the authors' own Season II entry, [Alpha Intelligence](https://github.com/deep17raj/Alpha) (Mission 05). Both apps pay from the same testnet wallet, `0x0EAa767D70D81DdD4Ab3acD901Dda2d504C3AA38`. The trade policy, the two-agent flow, the negotiation, the UI and the tests are new.

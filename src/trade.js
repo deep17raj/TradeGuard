@@ -166,7 +166,7 @@ export function decide(input, legs) {
   const url = classifyUrl(by.paymentLink);
   const buyer = buyerDecision({ authenticity, price, sellerRisk, url });
   const seller = sellerDecision({ buyerRisk });
-  const trade = settleTrade({ buyer, seller, askingPrice: input.askingPrice, sellerFloor: input.sellerFloor });
+  const trade = settleTrade({ buyer, seller, askingPrice: input.askingPrice, sellerFloor: input.sellerFloor, priceSource: price.source });
   return { signals: { authenticity, price, sellerRisk, buyerRisk, url }, buyer, seller, trade };
 }
 
