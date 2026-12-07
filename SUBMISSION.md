@@ -23,7 +23,7 @@ Deadline: **Tue 08 Dec 2026, 08:00 UTC**.
 - **Network:** Base Sepolia testnet, x402 `exact`, test USDC
 - **Repo:** https://github.com/<you>/TradeGuard
 - **Payer wallet:** `0x0EAa767D70D81DdD4Ab3acD901Dda2d504C3AA38` (shared with our Mission 05 entry, Alpha Intelligence; disclosed)
-- **Evidence:** `records/` holds 10 live trades with 52 paid asks, $0.52 test USDC, 47 settlement txs on Base Sepolia, and 52/52 signal hashes verified on the node. `npm run replay` reproduces every decision for free.
+- **Evidence:** `records/` holds 11 live trades with 57 paid asks, $0.57 test USDC, 52 settlement txs on Base Sepolia, and 57/57 signal hashes verified on the node. `npm run replay` reproduces every decision for free.
 
 ## 2. Short public summary
 
@@ -31,12 +31,14 @@ Deadline: **Tue 08 Dec 2026, 08:00 UTC**.
 
 ## 3. Demo script (about 3 minutes, screen recording)
 
+Tip: live miner answers vary between runs (the Switch listing has come back both "Authentic" and "Likely counterfeit"). If a live run gives a different outcome than you planned to show, keep it and say so, then click the saved trade in "Saved trades" to show that outcome as a free replay.
+
 1. **Problem (20 s):** "P2P marketplaces lose billions to fraud because verification costs more than the item. Mission 07 asks for agents that verify each other before money moves."
 2. **Free quote (15 s):** `npm run quote -- scam-listing` shows about $0.01 per check and $0.06 per trade, with nothing paid.
 3. **Scam (45 s):** In the UI (`npm run serve`), click *scam listing* and then *Run both agents*. Watch the checks fill in live. Point out: Likely counterfeit, seller risk 0.92, BLOCKED by the buyer agent. Show the per-agent spend and click one settlement tx to open BaseScan.
 4. **Negotiation (40 s):** Click *overpriced* and run it. The item is authentic. The paid shelf-price check comes back empty, so the buyer agent falls back to its own labelled reference price ($399). Asking is 98% of that, so it counters at 70% and the seller agent accepts above its $220 floor: CLEARED_AT_COUNTER.
 5. **Seller side (20 s):** Click *risky buyer*. Seller agent risk is 0.92 and the seller walks away: BLOCKED.
-6. **Honesty (25 s):** "The rank-1 shelf-price miner returned empty prices 20 times and was billed each time. TradeGuard never treats a missing answer as a pass: it retries, falls back to the buyer's labelled reference price, or holds."
+6. **Honesty (25 s):** "The rank-1 shelf-price miner returned empty prices 22 times and was billed each time. TradeGuard never treats a missing answer as a pass: it retries, falls back to the buyer's labelled reference price, or holds."
 7. **Reproduce (15 s):** Run `npm run replay` (MATCH on every record) and `npm test` (25 passing). "Clone it, fund a faucet wallet, try your own listing."
 
 ## 4. Public update drafts (X / LinkedIn)
@@ -59,7 +61,7 @@ Every post should disclose the hackathon and its prize.
 
 > **Intent:** LIVE_SHELF_PRICE_GENERAL · **Network:** Base Sepolia (x402 exact) · **Date:** 7 Dec 2026, 18:05–18:20 UTC
 >
-> **What happened:** 24 of 24 paid asks (20 in the repo's `records/`, 4 from earlier probes) were routed to miner 6121 (TxLens). Each returned `price: null` with `field_status.price = "missing"` (and `currency`/`date` missing), and each was settled at 10000 uusdc.
+> **What happened:** 26 of 26 paid asks (22 in the repo's `records/`, 4 from earlier probes) were routed to miner 6121 (TxLens). Each returned `price: null` with `field_status.price = "missing"` (and `currency`/`date` missing), and each was settled at 10000 uusdc.
 >
 > **Inputs tried:** `{product: "Nintendo Switch OLED Model, white", store: "Walmart"}`, `{product: "Nintendo Switch OLED", store: "walmart.com"}`, `{product: "045496883843", store: "Walmart"}`, `{product: "https://www.bestbuy.com/site/sony-wh-1000xm5/6505727.p", store: "Best Buy"}` (product/store were *rejected* here), plus Amazon and Best Buy for AirPods Pro, Sony WH-1000XM5 and Canon EOS R6 II.
 >
