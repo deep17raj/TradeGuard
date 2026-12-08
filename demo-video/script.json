@@ -1,6 +1,6 @@
 {
   "voice": "af_heart",
-  "speed": 1.0,
+  "speed": 1,
   "scenes": [
     {
       "id": "s1_problem",
@@ -29,14 +29,14 @@
       "id": "s4_scam",
       "lines": [
         "Let's try a scam. A seller whose account is three days old, brand new earbuds for forty five dollars, and a request to pay in gift cards.",
-        "The agents buy their checks live, on testnet. The item comes back as counterfeit. The seller scores ninety two percent fraud risk.",
-        "Blocked. Before a single real cent moved."
+        "The agents buy their checks live, on testnet. This time the item check passes. But the seller scores ninety five percent fraud risk, and the price is just eighteen percent of the verified retail price.",
+        "Walk away. Blocked, before a single real cent moved."
       ]
     },
     {
       "id": "s5_counter",
       "lines": [
-        "Now an honest seller who is asking too much. The item is authentic, but the price is high, so the buyer agent counters at seventy percent of retail.",
+        "Now an honest seller who is asking too much. The item is authentic, but the asking price is ninety eight percent of the buyer's reference, so the buyer agent counters at seventy percent.",
         "The seller agent accepts, because the offer is above its floor. Deal cleared at two seventy nine thirty."
       ]
     },
@@ -51,13 +51,13 @@
       "id": "s7_proof",
       "lines": [
         "Every decision is auditable. Each check has a receipt you can copy, and every payment settles on chain, one click from BaseScan.",
-        "All fifty seven signals from our test trades verified on the node. And any saved trade replays for free, with the same outcome, every time."
+        "Every signal from our saved test trades verified on the node. And any saved trade replays for free, with the same outcome, every time."
       ]
     },
     {
       "id": "s8_honest",
       "lines": [
-        "We are honest about the limits. The top ranked price provider returned an empty answer every time, and still charged us.",
+        "We are honest about the limits. In many of our test runs, the price provider returned an empty answer, and still charged us. And live providers can disagree: the same listing was judged authentic once, and counterfeit another time.",
         "So TradeGuard never treats a missing answer as a pass. It retries, falls back to a clearly labelled reference price, or holds the deal. And it is testnet only."
       ]
     },

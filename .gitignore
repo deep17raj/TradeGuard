@@ -8,3 +8,6 @@ demo-video/out/
 demo-video/public/footage/
 demo-video/public/audio/
 .claude/
+demo-video/node_modules
+demo-video/.capture-tmp/
+demo-video/*.log
