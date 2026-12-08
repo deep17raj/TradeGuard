@@ -1,0 +1,24 @@
+{
+  "name": "tradeguard-demo-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Remotion project for the TradeGuard demo video. Separate from the app: nothing here is needed to run it.",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "voice": "uvx --python 3.12 --from mcp-kokoro-tts python scripts/gen_voice.py",
+    "capture": "node scripts/capture.mjs",
+    "render": "remotion render src/index.jsx TradeGuardDemo out/tradeguard-demo.mp4 --codec=h264 --crf=18",
+    "still": "remotion still src/index.jsx TradeGuardDemo out/still.png --frame=300"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/media-utils": "^4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
+    "puppeteer-core": "^25.19.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548"
+  }
+}

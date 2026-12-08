@@ -1,0 +1,72 @@
+{
+  "voice": "af_heart",
+  "speed": 1.0,
+  "scenes": [
+    {
+      "id": "s1_problem",
+      "lines": [
+        "Every day, millions of people buy and sell used things online. A phone. A camera. A pair of earbuds.",
+        "And every day, some of those deals are scams. Counterfeit goods. Fake sellers. Buyers who pay with a bad cheque.",
+        "Checking a trade properly costs more than the thing you're buying. So almost nobody checks."
+      ]
+    },
+    {
+      "id": "s2_solution",
+      "lines": [
+        "Meet TradeGuard. Two agents, one on each side of the deal.",
+        "Before any money moves, each agent buys its own proof. The buyer agent checks the item, the price, and the seller. The seller agent checks the buyer.",
+        "Every check is a single paid request through Telegraph. About one cent each. A whole trade costs about five cents."
+      ]
+    },
+    {
+      "id": "s3_how",
+      "lines": [
+        "Here is how it works. Both agents shop at the same time, from the top ranked providers on Telegraph. They pay with x402, and every answer comes back with a receipt.",
+        "Then fixed, readable rules decide. No black box. Clear the deal, counter on price, hold it for review, or block it."
+      ]
+    },
+    {
+      "id": "s4_scam",
+      "lines": [
+        "Let's try a scam. A seller whose account is three days old, brand new earbuds for forty five dollars, and a request to pay in gift cards.",
+        "The agents buy their checks live, on testnet. The item comes back as counterfeit. The seller scores ninety two percent fraud risk.",
+        "Blocked. Before a single real cent moved."
+      ]
+    },
+    {
+      "id": "s5_counter",
+      "lines": [
+        "Now an honest seller who is asking too much. The item is authentic, but the price is high, so the buyer agent counters at seventy percent of retail.",
+        "The seller agent accepts, because the offer is above its floor. Deal cleared at two seventy nine thirty."
+      ]
+    },
+    {
+      "id": "s6_seller",
+      "lines": [
+        "TradeGuard protects sellers too. This buyer is new, wants to overpay by cheque, and asks for shipping to a freight forwarder.",
+        "The seller agent buys one check. Ninety two percent fraud risk. It walks away."
+      ]
+    },
+    {
+      "id": "s7_proof",
+      "lines": [
+        "Every decision is auditable. Each check has a receipt you can copy, and every payment settles on chain, one click from BaseScan.",
+        "All fifty seven signals from our test trades verified on the node. And any saved trade replays for free, with the same outcome, every time."
+      ]
+    },
+    {
+      "id": "s8_honest",
+      "lines": [
+        "We are honest about the limits. The top ranked price provider returned an empty answer every time, and still charged us.",
+        "So TradeGuard never treats a missing answer as a pass. It retries, falls back to a clearly labelled reference price, or holds the deal. And it is testnet only."
+      ]
+    },
+    {
+      "id": "s9_try",
+      "lines": [
+        "TradeGuard. Trust, bought per request.",
+        "Clone the repo, fund a testnet wallet, and run your first verified trade in five minutes. Built for Telegraph Hackathon Season Two, Mission Seven."
+      ]
+    }
+  ]
+}
