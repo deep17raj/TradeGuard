@@ -156,3 +156,11 @@ listing ─┬─ buyer agent ──► POST /engine/v1/ask  PRODUCT_AUTHENTICIT
 Links: [Telegraph docs](https://docs.telegraphprotocol.com/) · [Mission 07](https://hackathon.telegraphprotocol.com/missions/consumer-platform) · [Bounties repo](https://github.com/telegraphprotocol/bounties) · [Mission 07 issue](https://github.com/telegraphprotocol/bounties/issues/195)
 
 License: MIT.
+
+## Deploy on Render (optional public demo)
+
+The repo includes a [`render.yaml`](render.yaml) Blueprint. In Render: **New, Blueprint**, pick this repo, then paste a value for the one secret, `EVM_PRIVATE_KEY`.
+
+- Use a **separate throwaway testnet wallet** funded with about $1 of Base Sepolia test USDC. Never reuse a key that holds anything of value.
+- The site has no login: anyone who opens it can run a live trade that spends from that wallet. Guards: each ask is capped at $0.02, the server stops spending after `SPEND_CAP_USDC` ($0.60, about 10 trades) until it restarts, and each visitor gets one live trade per `LIVE_COOLDOWN_S` (45 s). Replaying the saved trades in `records/` is always free.
+- Free-tier services sleep after inactivity (the first load can take about a minute) and the disk is not persistent, so trades run on the deployed site are not kept after a restart. The committed `records/` are always available for replay.

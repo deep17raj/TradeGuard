@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { config, ROOT } from "./config.js";
 import { createClient } from "./telegraph.js";
-import { runTrade, listRecords, loadRecord, replayRecord, InputError } from "./trade.js";
+import { runTrade, validateInput, listRecords, loadRecord, replayRecord, InputError } from "./trade.js";
 
 const MAX_BODY = 16 * 1024;
 const EXPLORERS = { "eip155:84532": "https://sepolia.basescan.org/tx/", "eip155:11155111": "https://sepolia.etherscan.io/tx/" };
@@ -19,6 +19,10 @@ try {
 }
 
 let busy = false;
+// Public deploys: one live (paid) trade per visitor per cooldown. Free replays are never limited.
+const COOLDOWN_MS = Number(process.env.LIVE_COOLDOWN_S ?? (process.env.RENDER ? 45 : 0)) * 1000;
+const lastRun = new Map();
+const visitor = (req) => (process.env.RENDER ? String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() : "") || req.socket.remoteAddress || "?";
 
 function send(res, status, body, type = "application/json; charset=utf-8") {
   res.writeHead(status, {
@@ -90,7 +94,12 @@ const server = createServer(async (req, res) => {
       if (!client) return send(res, 503, { error: clientError || "client unavailable", chargedAnything: false });
       if (busy) return send(res, 429, { error: "A trade is already running. Try again in a moment.", chargedAnything: false });
       const input = await readJson(req);
+      validateInput(input); // bad input is rejected (400, nothing charged) before it can use the cooldown
+      const who = visitor(req);
+      const wait = COOLDOWN_MS - (Date.now() - (lastRun.get(who) || 0));
+      if (wait > 0) return send(res, 429, { error: `This public demo allows one live trade per visitor every ${Math.round(COOLDOWN_MS / 1000)} seconds. Try again in ${Math.ceil(wait / 1000)} s, or replay a saved trade for free.`, chargedAnything: false });
       busy = true;
+      lastRun.set(who, Date.now());
       try {
         if (url.searchParams.get("stream") !== "1") return send(res, 200, await runTrade(client, input));
         res.writeHead(200, { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });

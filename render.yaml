@@ -1,0 +1,36 @@
+# Render Blueprint. New + > Blueprint > pick this repo, then fill the one secret below.
+services:
+  - type: web
+    name: tradeguard
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run serve
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      # Secret. The site is OPEN: anyone who opens it can run a live trade that spends from this
+      # wallet. Use a SEPARATE throwaway testnet wallet holding only about $1 of test USDC.
+      - key: EVM_PRIVATE_KEY
+        sync: false
+      - key: TELEGRAPH_URL
+        value: https://devnode.telegraphprotocol.com
+      - key: X402_NETWORK
+        value: eip155:84532
+      - key: X402_ASSET
+        value: "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+      - key: RPC_URL
+        value: https://sepolia.base.org
+      - key: MAX_AMOUNT_PER_PAYMENT
+        value: "20000"
+      # Total the server will spend between restarts ($0.60, about 10 trades).
+      - key: SPEND_CAP_USDC
+        value: "600000"
+      # One live trade per visitor every this many seconds (replays of saved trades are always free).
+      - key: LIVE_COOLDOWN_S
+        value: "45"
+      - key: OWN_MINER_IDS
+        value: "83159274"
